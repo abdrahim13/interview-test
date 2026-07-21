@@ -97,6 +97,11 @@ Hint: look at `Sale.objects.values(...).annotate(...)`.
 
 ---
 
+### Bonus Question
+
+- How would you add a search by product name in the sales table so users can type naturally without triggering an API call on every keystroke?
+Hint: consider debouncing the search input before sending requests.
+----
 ## Time Budget
 
 **~1h30 minutes** for both tasks combined. Don't over-engineer — simple, working code is
@@ -108,9 +113,22 @@ the goal.
 
 After you finish, you'll be asked about your implementation choices, for example:
 
-- Why `annotate` vs `aggregate` in the Django ORM? 
+- Why `annotate` vs `aggregate` in the Django ORM?
 - How would you handle errors and loading states in the chart component?
-- Why did you choose that particular chart type / recharts config?
+- What are the common pitfalls with `useEffect` for data fetching, and what alternatives or patterns would you consider?
 - How would you add a filter (e.g. by region) to the summary endpoint?
-- How would you write a test for the summary view?
-- How would you handle big data sets like 10M+ rows in the sales table? (hint: pre-aggregated tables, caching, etc.)     
+- How would you handle big data sets like 10M+ rows in the sales table? 
+
+
+
+
+
+  <ResponsiveContainer>
+          <BarChart data={data} margin={{ top: 8, right: 24, left: 8, bottom: 8 }}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="category" />
+            <YAxis tickFormatter={(value) => `€${value.toLocaleString()}`} />
+            <Tooltip formatter={(value) => `€${Number(value).toLocaleString()}`} />
+            <Bar dataKey="total_revenue" fill="#2563eb" radius={[6, 6, 0, 0]} />
+          </BarChart>
+</ResponsiveContainer>
