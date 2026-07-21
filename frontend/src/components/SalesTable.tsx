@@ -10,17 +10,21 @@ export default function SalesTable() {
   const [totalCount, setTotalCount] = useState(0);
   const PAGE_SIZE = 20;
 
+  // TODO (candidate — bonus): add a search state and debounce it
+  // const [search, setSearch] = useState('');
+  // const debouncedSearch = /* TODO: debounce search here */;
+
   useEffect(() => {
     setLoading(true);
     setError(null);
-    getSales({ page })
+    getSales({ page /*, search: debouncedSearch */ })
       .then((data) => {
         setSales(data.results);
         setTotalCount(data.count);
       })
       .catch((err) => setError(err.message ?? 'Failed to fetch sales.'))
       .finally(() => setLoading(false));
-  }, [page]);
+  }, [page /*, debouncedSearch */]);
 
   if (loading) return <p>Loading sales…</p>;
   if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
@@ -30,6 +34,15 @@ export default function SalesTable() {
   return (
     <div className={styles.container}>
       <h2 className={styles.title}>Sales ({totalCount} total)</h2>
+
+      {/* TODO (candidate — bonus): wire this input to the search state above */}
+      <input
+        type="text"
+        placeholder="Search by product name…"
+        disabled
+        style={{ marginBottom: '1rem', padding: '0.4rem 0.75rem', width: '260px', opacity: 0.5 }}
+      />
+
       <table className={styles.table}>
         <thead>
           <tr>

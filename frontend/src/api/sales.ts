@@ -29,15 +29,33 @@ export async function getSales(params?: {
   category?: string;
   region?: string;
   page?: number;
+  /** Product name substring — passed as ?search= to the backend. */
+  search?: string;
 }): Promise<PaginatedSales> {
   const response = await client.get<PaginatedSales>('/sales/', { params });
   return response.data;
 }
 
+
+
 // TODO (candidate): implement this call
 // getSalesSummary should call GET /api/sales/summary/ and return SalesSummaryItem[]
 export async function getSalesSummary(): Promise<SalesSummaryItem[]> {
   // TODO (candidate): implement this function
-  // Hint: use client.get<SalesSummaryItem[]>('/sales/summary/')
   return [];
+}
+
+
+
+
+
+
+// ------- BONUS  -------
+// TODO (candidate — bonus): implement product search
+// searchProducts should call GET /api/sales/?search=<query> and return PaginatedSales.
+// Hint: debounce the caller so you don't fire a request on every keystroke.
+export async function searchProducts(_query: string): Promise<PaginatedSales> {
+  // TODO (candidate): implement this function
+  // Hint: return getSales({ search: _query })
+  return { count: 0, next: null, previous: null, results: [] };
 }

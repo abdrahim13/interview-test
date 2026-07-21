@@ -22,6 +22,13 @@ class SaleListView(generics.ListAPIView):
             qs = qs.filter(category__iexact=category)
         if region:
             qs = qs.filter(region__iexact=region)
+
+        # TODO (candidate): support ?search= to filter by product name
+        # Hint: use Sale.objects.filter(product__icontains=search)
+        search = self.request.query_params.get('search')
+        if search:
+            pass  # TODO (candidate): apply the filter here
+
         return qs
 
 
